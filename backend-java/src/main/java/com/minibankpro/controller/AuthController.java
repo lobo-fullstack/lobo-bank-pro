@@ -1,0 +1,2 @@
+package com.minibankpro.controller;import com.minibankpro.dto.*;import com.minibankpro.service.AuthService;import jakarta.validation.Valid;import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/auth") public class AuthController{private final AuthService service;public AuthController(AuthService s){service=s;}@PostMapping("/register") AuthResponse register(@RequestBody @Valid RegisterRequest r){return service.register(r);}@PostMapping("/login") AuthResponse login(@RequestBody @Valid LoginRequest r){return service.login(r);}}

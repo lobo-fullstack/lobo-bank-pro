@@ -1,0 +1,1 @@
+package com.minibankpro.dto;import jakarta.validation.constraints.*;import java.math.BigDecimal;public record TransferRequest(@NotBlank String targetAccountNumber,@NotNull @DecimalMin("0.01") BigDecimal amount,String description){}

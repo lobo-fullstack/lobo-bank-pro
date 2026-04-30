@@ -1,0 +1,3 @@
+package com.minibankpro.model;
+import jakarta.persistence.*;import java.math.BigDecimal;import java.time.LocalDateTime;
+@Entity public class Account{ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @Column(nullable=false,unique=true) public String number; @Column(nullable=false) public String agency="0001"; @Column(nullable=false,precision=14,scale=2) public BigDecimal balance=BigDecimal.ZERO; @Column(nullable=false) public String type="CORRENTE"; public boolean blocked=false; public LocalDateTime createdAt=LocalDateTime.now(); @OneToOne @JoinColumn(name="customer_id") public Customer customer; }

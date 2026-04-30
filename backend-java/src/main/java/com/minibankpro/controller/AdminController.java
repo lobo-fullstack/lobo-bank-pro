@@ -1,0 +1,2 @@
+package com.minibankpro.controller;import com.minibankpro.service.BankService;import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/admin") public class AdminController{private final BankService bank;public AdminController(BankService b){bank=b;}@GetMapping("/customers") Object customers(){return bank.customers();}@GetMapping("/accounts") Object accounts(){return bank.accounts();}@PatchMapping("/accounts/{id}/block") Object block(@PathVariable Long id){return bank.toggle(id);}}

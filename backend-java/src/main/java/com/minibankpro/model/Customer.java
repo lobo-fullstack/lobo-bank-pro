@@ -1,0 +1,3 @@
+package com.minibankpro.model;
+import jakarta.persistence.*;import java.time.LocalDate;import java.time.LocalDateTime;
+@Entity public class Customer{ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @Column(nullable=false) public String fullName; @Column(nullable=false,unique=true) public String cpf; @Column(nullable=false,unique=true) public String email; @Column(nullable=false) public String phone; @Column(nullable=false) public String password; @Column(nullable=false,length=500) public String address; public LocalDate birthDate; public String role="USER"; public LocalDateTime createdAt=LocalDateTime.now(); @OneToOne(mappedBy="customer",cascade=CascadeType.ALL) public Account account; }
