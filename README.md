@@ -26,6 +26,38 @@ Plataforma de banco digital desenvolvida para simular operações financeiras co
 
 ---
 
+## 📸 Preview do Sistema
+
+### 🟣 Dashboard
+![Dashboard](docs/dashboard.png)
+
+---
+
+### 💰 Depósito
+![Deposito](docs/deposito.png)
+
+---
+
+### 🏧 Saque
+![Saque](docs/saque.png)
+
+---
+
+### 🔁 Transferência
+![Transferencia](docs/transferencia.png)
+
+---
+
+### 📄 Extrato
+![Extrato](docs/extrato.png)
+
+---
+
+### 👤 Perfil
+![Perfil](docs/perfil.png)
+
+---
+
 ## 📁 Estrutura do Projeto
 
 mini-bank-pro/
@@ -34,11 +66,9 @@ mini-bank-pro/
 ├── frontend/
 ├── php-admin/
 ├── database/
+├── docs/
 │
 ├── README.md
-├── rodar-backend.bat
-├── rodar-frontend.bat
-├── rodar-php.bat
 
 ---
 
@@ -78,17 +108,13 @@ mvn spring-boot:run
 
 rodar-frontend.bat
 
-Abrir no navegador:
+Abrir:
 
 http://localhost:5173
 
-ou abrir diretamente:
-
-frontend/index.html
-
 ---
 
-### 🛠️ Administração (PHP)
+### 🛠️ PHP
 
 cd php-admin  
 php -S localhost:8090  
@@ -96,65 +122,6 @@ php -S localhost:8090
 Abrir:
 
 http://localhost:8090
-
----
-
-## 🔌 API Endpoints
-
-Autenticação:
-POST /api/auth/register  
-POST /api/auth/login  
-
-Conta:
-GET /api/accounts/me  
-POST /api/accounts/deposit  
-POST /api/accounts/withdraw  
-POST /api/accounts/transfer  
-
-Transações:
-GET /api/transactions  
-
-Perfil:
-PATCH /api/profile  
-
-Admin:
-GET /api/admin/customers  
-GET /api/admin/accounts  
-PATCH /api/admin/accounts/{id}/block  
-
----
-
-## 🗄️ Base de Dados (H2)
-
-Aceder:
-
-http://localhost:8080/h2-console
-
-Configuração:
-
-JDBC URL: jdbc:h2:file:./data/minibankpro  
-User: sa  
-Password: (vazio)  
-
----
-
-## 🎨 Interface
-
-- Design moderno estilo banco digital  
-- Layout responsivo  
-- Dashboard com indicadores financeiros  
-- Gráfico de movimentações  
-- Interface intuitiva  
-
----
-
-## 📌 Observações
-
-O sistema utiliza H2 para facilitar a execução local sem necessidade de instalação de base de dados externa.
-
-Para usar MySQL ou PostgreSQL, basta alterar:
-
-backend-java/src/main/resources/application.properties
 
 ---
 
