@@ -1,4 +1,4 @@
-# 💳 MiniBank Pro
+# 💳 Lobo Bank Pro
 
 Plataforma de banco digital desenvolvida para simular operações financeiras completas, com arquitetura full stack moderna e foco em organização, escalabilidade e experiência do utilizador.
 
@@ -8,12 +8,12 @@ Plataforma de banco digital desenvolvida para simular operações financeiras co
 
 - Autenticação de utilizadores (login e registo)
 - Consulta de saldo em tempo real
-- Depósito e levantamento
+- Depósito e levantamento (saque)
 - Transferência entre contas
 - Extrato de transações
 - Atualização de perfil
-- Painel administrativo (PHP)
 - Dashboard com gráfico de movimentações
+- Módulo administrativo (PHP)
 
 ---
 
@@ -33,8 +33,8 @@ Plataforma de banco digital desenvolvida para simular operações financeiras co
 
 ---
 
-### 💰 Depósito
-![Deposito](docs/deposito.png)
+### 🔐 Login / Cadastro
+![Login](docs/login.png)
 
 ---
 
@@ -45,11 +45,6 @@ Plataforma de banco digital desenvolvida para simular operações financeiras co
 
 ### 🔁 Transferência
 ![Transferencia](docs/transferencia.png)
-
----
-
-### 📄 Extrato
-![Extrato](docs/extrato.png)
 
 ---
 
@@ -69,6 +64,9 @@ mini-bank-pro/
 ├── docs/
 │
 ├── README.md
+├── rodar-backend.bat
+├── rodar-frontend.bat
+├── rodar-php.bat
 
 ---
 
@@ -77,23 +75,27 @@ mini-bank-pro/
 Backend API: http://localhost:8080  
 Frontend: http://localhost:5173  
 Admin PHP: http://localhost:8090  
-H2 Console: http://localhost:8080/h2-console  
+Console H2: http://localhost:8080/h2-console  
 
 ---
 
 ## 🔐 Utilizadores de Teste
 
+Usuário 1  
 Email: rafael@minibank.com  
 Senha: 1234  
 
+Usuário 2  
 Email: cliente@minibank.com  
 Senha: 1234  
+
+Use os dois para testar transferências entre contas.
 
 ---
 
 ## ⚙️ Como Executar
 
-### ▶️ Backend
+### ▶️ Backend (Java)
 
 rodar-backend.bat
 
@@ -108,20 +110,69 @@ mvn spring-boot:run
 
 rodar-frontend.bat
 
-Abrir:
+ou abrir:
 
-http://localhost:5173
+frontend/index.html
 
 ---
 
-### 🛠️ PHP
+### 🛠️ PHP (Admin)
 
 cd php-admin  
 php -S localhost:8090  
 
-Abrir:
+Acesse:
 
 http://localhost:8090
+
+---
+
+## 🧪 Endpoints Principais
+
+POST  /api/auth/register  
+POST  /api/auth/login  
+
+GET   /api/accounts/me  
+POST  /api/accounts/deposit  
+POST  /api/accounts/withdraw  
+POST  /api/accounts/transfer  
+
+GET   /api/transactions  
+PATCH /api/profile  
+
+GET   /api/admin/customers  
+GET   /api/admin/accounts  
+PATCH /api/admin/accounts/{id}/block  
+
+---
+
+## 🗄️ Console H2
+
+http://localhost:8080/h2-console
+
+Configuração:
+
+JDBC URL: jdbc:h2:file:./data/minibankpro  
+User: sa  
+Password: (vazio)  
+
+---
+
+## 🎨 Interface
+
+- Design moderno com gradiente azul/verde  
+- Dashboard com indicadores financeiros  
+- Layout responsivo estilo banco digital  
+- Navegação lateral intuitiva  
+- Experiência focada no utilizador  
+
+---
+
+## ⚠️ Observação
+
+O sistema utiliza H2 para facilitar execução local sem necessidade de instalar base de dados externa.
+
+Para usar MySQL, basta alterar o application.properties no backend.
 
 ---
 
